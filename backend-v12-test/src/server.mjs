@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import {pool,previousPlay,drawOnce} from './storage.mjs';
 import {normalizeEmail,hmac,safeHexEqual,signToken,decodeToken,validateProxy} from './logic.mjs';
 import {upsertShopifyCustomer} from './shopify-customers.mjs';
+import {readFile} from 'node:fs/promises';
 
 const REQUIRED=['DATABASE_URL','SHOPIFY_SHOP','SHOPIFY_API_SECRET','SHOPIFY_CLIENT_ID','TOKEN_SECRET','HASH_SECRET','CAMPAIGN_START_UTC','CAMPAIGN_END_UTC'];
 const missing=REQUIRED.filter(n=>!process.env[n] || /^(replace_|pk_REPLACE|re_REPLACE|REPLACE_ME|your-shop)/.test(process.env[n]));
@@ -70,4 +71,8 @@ app.post('/proxy/claim',handler(async(req,res)=>{
   const prize=await drawOnce(campaign,ch.email_hash);
   res.json({prize});
 }));
+const schema = await readFile(new URL('../schema.sql', import.meta.url), 'utf8');
+await pool.query(schema);
+console.log('Database schema initialised');
+
 app.listen(Number(process.env.PORT||3000),()=>console.log('Onboard Claw backend listening',process.env.PORT||3000));
