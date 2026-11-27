@@ -1,0 +1,29 @@
+<div data-onboard-claw-config
+     data-demo="true"
+     data-proxy="/apps/onboard-claw"
+     data-campaign="black-friday-2026"
+     data-intro="{{ block.settings.intro_video_url | escape }}"
+     data-intro-still="{{ block.settings.intro_still_url | escape }}"
+     data-draw="{{ block.settings.draw_video_url | escape }}"
+     data-draw-still="{{ block.settings.draw_still_url | escape }}"
+     data-button-plate="{{ block.settings.button_plate_url | escape }}"
+     data-button-face="{{ block.settings.button_face_url | escape }}"
+     data-invite="{{ block.settings.invite_image_url | escape }}"
+     hidden></div>
+{% schema %}
+{
+  "name": "Onboard Claw Machine",
+  "target": "body",
+  "javascript": "onboard-claw.js",
+  "stylesheet": "onboard-claw.css",
+  "settings": [
+    {"type":"text", "id":"intro_video_url", "label":"Reveal video HTTPS URL"},
+    {"type":"text", "id":"intro_still_url", "label":"Reveal final-frame image HTTPS URL"},
+    {"type":"text", "id":"draw_video_url", "label":"Claw video HTTPS URL"},
+    {"type":"text", "id":"draw_still_url", "label":"Prize final-frame image HTTPS URL"},
+    {"type":"text", "id":"button_plate_url", "label":"Button plate still URL"},
+    {"type":"text", "id":"button_face_url", "label":"Button face transparent PNG URL"},
+    {"type":"text", "id":"invite_image_url", "label":"Invitation artwork HTTPS URL"}
+  ]
+}
+{% endschema %}

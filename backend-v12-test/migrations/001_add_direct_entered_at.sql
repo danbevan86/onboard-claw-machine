@@ -1,0 +1,1 @@
+ALTER TABLE challenges ADD COLUMN IF NOT EXISTS direct_entered_at TIMESTAMPTZ;

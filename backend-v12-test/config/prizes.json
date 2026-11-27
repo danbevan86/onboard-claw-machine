@@ -1,0 +1,7 @@
+[
+  {"id":"p10", "label":"10% OFF", "percent":10, "weight":6000, "max_wins":null},
+  {"id":"p15", "label":"15% OFF", "percent":15, "weight":2500, "max_wins":null},
+  {"id":"p20", "label":"20% OFF", "percent":20, "weight":1200, "max_wins":null},
+  {"id":"p30", "label":"30% OFF", "percent":30, "weight":290, "max_wins":20},
+  {"id":"p75", "label":"75% OFF", "percent":75, "weight":10, "max_wins":1}
+]

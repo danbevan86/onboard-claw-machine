@@ -1,0 +1,23 @@
+{
+  "name": "onboard-claw-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "check": "node --check src/server.mjs && node --check src/logic.mjs && node --check src/shopify-customers.mjs && node --check scripts/import-codes.mjs && node --check scripts/provision-codes.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "db:setup": "psql \"$DATABASE_URL\" -f schema.sql",
+    "codes:import": "node scripts/import-codes.mjs",
+    "prizes:seed": "node scripts/seed-tiers.mjs",
+    "codes:provision": "node scripts/provision-codes.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}

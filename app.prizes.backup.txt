@@ -1,0 +1,101 @@
+
+import { useLoaderData } from "react-router";
+import { authenticate } from "../shopify.server";
+import { getPrizes } from "../db/prizes.server";
+
+export const loader = async ({ request }) => {
+  await authenticate.admin(request);
+
+  const prizes = await getPrizes();
+
+  return { prizes };
+};
+
+export default function PrizeManager() {
+  const { prizes } = useLoaderData();
+
+  const totalWeight = prizes.reduce(
+    (sum, prize) => sum + Number(prize.weight),
+    0
+  );
+
+  return (
+    <s-page heading="Claw Machine Prize Manager">
+      <s-section heading="Prize overview">
+        <s-paragraph>
+          Live prize settings from your PostgreSQL database.
+        </s-paragraph>
+
+        <s-stack direction="inline" gap="base">
+          <s-badge tone="info">
+            {prizes.length} Prize tiers
+          </s-badge>
+          <s-badge>
+            Total weight: {totalWeight}
+          </s-badge>
+        </s-stack>
+      </s-section>
+
+      <s-section heading="Current prizes">
+        <s-stack direction="block" gap="base">
+          {prizes.map((prize) => {
+            const chance =
+              totalWeight > 0
+                ? ((Number(prize.weight) / totalWeight) * 100)
+                    .toFixed(2)
+                : "0.00";
+
+            const remaining =
+              prize.max_wins === null
+                ? "Unlimited"
+                : Math.max(
+                    0,
+                    prize.max_wins - prize.win_count
+                  );
+
+            return (
+              <s-box
+                key={prize.id}
+                padding="base"
+                border="base"
+                borderRadius="base"
+              >
+                <s-stack direction="block" gap="base">
+                  <s-heading>{prize.label}</s-heading>
+
+                  <s-paragraph>
+                    Discount: {prize.percent}%
+                  </s-paragraph>
+
+                  <s-paragraph>
+                    Win probability: {chance}%
+                  </s-paragraph>
+
+                  <s-paragraph>
+                    Probability weight: {prize.weight}
+                  </s-paragraph>
+
+                  <s-paragraph>
+                    Maximum wins: {prize.max_wins ?? "Unlimited"}
+                  </s-paragraph>
+
+                  <s-paragraph>
+                    Wins awarded: {prize.win_count}
+                  </s-paragraph>
+
+                  <s-paragraph>
+                    Remaining win allowance: {remaining}
+                  </s-paragraph>
+
+                  <s-paragraph>
+                    Available discount codes: {prize.available_codes}
+                  </s-paragraph>
+                </s-stack>
+              </s-box>
+            );
+          })}
+        </s-stack>
+      </s-section>
+    </s-page>
+  );
+}

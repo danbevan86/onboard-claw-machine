@@ -1,0 +1,55 @@
+<div data-onboard-claw-config
+     data-proxy="/apps/onboard-claw"
+     data-campaign="black-friday-2026"
+     data-intro="{{ block.settings.intro_video_url | escape }}"
+     data-intro-still="{{ block.settings.intro_still_url | escape }}"
+     data-draw="{{ block.settings.draw_video_url | escape }}"
+     data-draw-still="{{ block.settings.draw_still_url | escape }}"
+     data-button-plate="{{ block.settings.button_plate_url | escape }}"
+     data-button-face="{{ block.settings.button_face_url | escape }}"
+     data-intro-mobile="{{ block.settings.intro_mobile_url | escape }}"
+     data-intro-still-mobile="{{ 'onboard-reveal-mobile-end.jpg' | asset_url }}"
+     data-draw-mobile="{{ block.settings.draw_mobile_url | escape }}"
+     data-draw-still-mobile="{{ 'onboard-claw-mobile-end.jpg' | asset_url }}"
+     data-button-plate-mobile="{{ 'onboard-reveal-mobile-end.jpg' | asset_url }}"
+     data-button-face-mobile="{{ 'onboard-launch-mobile-face.png' | asset_url }}"
+     data-prize-lead-desktop="{{ block.settings.prize_lead_desktop }}"
+     data-prize-lead-mobile="{{ block.settings.prize_lead_mobile }}"
+     data-claw-hero="{{ 'onboard-claw-golden-eight.png' | asset_url }}"
+     data-break-logo="{{ 'onboard-perfect-break-logo.png' | asset_url }}"
+     data-heading-font="{{ block.settings.heading_font_url | escape }}"
+     data-body-font="{{ block.settings.body_font_url | escape }}"
+     data-invite-kicker="{{ block.settings.invite_kicker | escape }}"
+     data-invite-heading="{{ block.settings.invite_heading | escape }}"
+     data-invite-body="{{ block.settings.invite_body | escape }}"
+     data-invite-cta="{{ block.settings.invite_cta | escape }}"
+     data-invite-micro="{{ block.settings.invite_micro | escape }}"
+     hidden></div>
+{% schema %}
+{
+  "name": "Onboard Claw Machine",
+  "target": "body",
+  "javascript": "onboard-claw.js",
+  "stylesheet": "onboard-claw.css",
+  "settings": [
+    {"type":"text","id":"intro_video_url","label":"Desktop reveal MP4 URL (16:9)"},
+    {"type":"text","id":"intro_still_url","label":"Desktop reveal end JPG URL"},
+    {"type":"text","id":"draw_video_url","label":"Desktop claw MP4 URL (16:9)"},
+    {"type":"text","id":"draw_still_url","label":"Desktop claw end JPG URL"},
+    {"type":"text","id":"button_plate_url","label":"Desktop button background JPG URL"},
+    {"type":"text","id":"button_face_url","label":"Desktop button face PNG URL"},
+    {"type":"text","id":"invite_image_url","label":"Legacy invite artwork URL"},
+    {"type":"text","id":"intro_mobile_url","label":"Mobile reveal MP4 URL (9:16)"},
+    {"type":"text","id":"draw_mobile_url","label":"Mobile claw MP4 URL (9:16)"},
+    {"type":"text","id":"heading_font_url","label":"Suprapower Heavy font HTTPS URL"},
+    {"type":"text","id":"body_font_url","label":"Overused Grotesk font HTTPS URL"},
+    {"type":"text","id":"invite_kicker","label":"Small invite heading","default":"BLACK FRIDAY GAME"},
+    {"type":"text","id":"invite_heading","label":"Main invite heading","default":"PLAY THE CLAW MACHINE"},
+    {"type":"textarea","id":"invite_body","label":"Invite paragraph","default":"Enter your email for a chance to play the Onboard Claw Machine and win an exclusive Black Friday discount."},
+    {"type":"text","id":"invite_cta","label":"Invite button text","default":"PLAY NOW"},
+    {"type":"textarea","id":"invite_micro","label":"Invite small print","default":"One play per email address. Prizes subject to terms and availability."},
+    {"type":"range","id":"prize_lead_desktop","label":"Desktop prize reveal before end (s)","min":0,"max":10,"step":0.5,"default":1.5},
+    {"type":"range","id":"prize_lead_mobile","label":"Mobile prize reveal before end (s)","min":0,"max":10,"step":0.5,"default":1.5}
+  ]
+}
+{% endschema %}

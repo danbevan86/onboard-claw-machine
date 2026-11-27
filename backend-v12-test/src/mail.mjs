@@ -1,0 +1,4 @@
+export async function sendVerification(email,otp){
+  const res=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${process.env.RESEND_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.FROM_EMAIL,to:[email],subject:'Your Onboard Claw Machine entry code',html:`<div style="font-family:Arial,sans-serif;background:#101114;color:#fff;padding:30px"><h1>ONBOARD CLAW MACHINE</h1><p>Use this one-time code to verify your email and enter:</p><p style="font-size:38px;font-weight:bold;letter-spacing:6px;color:#dfff34">${otp}</p><p>This code expires in 10 minutes. If you didn't request this code, you can ignore this email.</p></div>`})});
+  if(!res.ok){console.error('Resend request failed',res.status,(await res.text()).slice(0,200));throw new Error('Unable to send the verification email. Please try again.')}
+}
