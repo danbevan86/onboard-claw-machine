@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useFetcher, useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
-import { getPrizes, savePrizes, provisionPrizeCodes } from "../db/prizes.server";
+import { getPrizes, savePrizes, provisionPrizeCodes, createPrizeTier } from "../db/prizes.server";
 
 export const loader = async ({ request }) => {
   await authenticate.admin(request);
@@ -13,6 +13,15 @@ export const action = async ({ request }) => {
   try {
     const form = await request.formData();
     const intent = form.get("intent");
+    if (intent === "add") {
+      await createPrizeTier({
+        label: String(form.get("label") || ""),
+        percent: Number(form.get("percent")),
+        weight: Number(form.get("weight")),
+        maxWins: form.get("maxWins") === "" ? null : Number(form.get("maxWins")),
+      });
+      return { intent, success: true };
+    }
     if (intent === "save") {
       const raw = form.get("prizes");
       if (typeof raw !== "string" || raw.length > 50000) throw new Error("Invalid prize data.");
@@ -39,6 +48,9 @@ export const action = async ({ request }) => {
 
 export default function PrizeManager() {
   const { prizes: loadedPrizes, campaign } = useLoaderData();
+  const [newTier, setNewTier] = useState({
+    label: "", percent: "10", weight: "10", maxWins: ""
+  });
   const fetcher = useFetcher();
   const [prizes, setPrizes] = useState(loadedPrizes);
   const [provision, setProvision] = useState({});
@@ -55,11 +67,10 @@ export default function PrizeManager() {
   };
 
   useEffect(() => {
-    if (fetcher.data?.intent === "save" && fetcher.data.success) {
-      // Reload server inventory and persisted settings after a successful save.
-      window.location.reload();
-    }
-    if (fetcher.data?.intent === "provision" && fetcher.data.success) {
+    if (
+      ["add", "save", "provision"].includes(fetcher.data?.intent) &&
+      fetcher.data.success
+    ) {
       window.location.reload();
     }
   }, [fetcher.data]);
@@ -94,6 +105,46 @@ export default function PrizeManager() {
       )}
 
       <s-section heading="Prize tiers">
+        <s-section heading="Add prize tier">
+          <s-stack direction="block" gap="base">
+            <s-text-field
+              label="Prize name"
+              value={newTier.label}
+              onChange={e => setNewTier(v => ({ ...v, label: e.target.value }))}
+            />
+            <s-number-field
+              label="Discount percentage"
+              min="1"
+              max="100"
+              value={newTier.percent}
+              onChange={e => setNewTier(v => ({ ...v, percent: e.target.value }))}
+            />
+            <s-number-field
+              label="Draw weight"
+              min="1"
+              max="1000000"
+              value={newTier.weight}
+              onChange={e => setNewTier(v => ({ ...v, weight: e.target.value }))}
+            />
+            <s-number-field
+              label="Maximum wins (blank = unlimited)"
+              min="0"
+              value={newTier.maxWins}
+              onChange={e => setNewTier(v => ({ ...v, maxWins: e.target.value }))}
+            />
+            <s-button
+              variant="primary"
+              disabled={busy || !newTier.label.trim()}
+              loading={busy}
+              onClick={() => fetcher.submit(
+                { intent: "add", ...newTier },
+                { method: "post" }
+              )}
+            >
+              Add prize tier
+            </s-button>
+          </s-stack>
+        </s-section>
         <s-paragraph>Weights determine relative draw probability. Maximum wins is a hard cap; leave blank for unlimited.</s-paragraph>
         <s-stack direction="block" gap="base">
           {prizes.map(p => {

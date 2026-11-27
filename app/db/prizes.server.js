@@ -41,6 +41,47 @@ export async function getPrizes() {
   return rows;
 }
 
+
+export async function createPrizeTier({ label, percent, weight, maxWins }) {
+  const campaign = process.env.CAMPAIGN_ID || "black-friday-2026";
+  const cleanLabel = String(label || "").trim();
+
+  if (!cleanLabel || cleanLabel.length > 100) {
+    throw new Error("Enter a prize name (maximum 100 characters).");
+  }
+  if (!Number.isSafeInteger(percent) || percent < 1 || percent > 100) {
+    throw new Error("Discount percentage must be between 1 and 100.");
+  }
+  if (!Number.isSafeInteger(weight) || weight < 1 || weight > 1000000) {
+    throw new Error("Draw weight must be between 1 and 1,000,000.");
+  }
+  if (maxWins !== null && (!Number.isSafeInteger(maxWins) || maxWins < 0)) {
+    throw new Error("Maximum wins must be zero or greater, or unlimited.");
+  }
+
+  const client = await getPool().connect();
+  try {
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [campaign]);
+
+    const id = `tier_${crypto.randomUUID().replaceAll("-", "").slice(0, 12)}`;
+
+    await client.query(
+      `INSERT INTO prize_tiers (campaign_id, id, label, percent, weight, max_wins)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [campaign, id, cleanLabel, percent, weight, maxWins]
+    );
+
+    await client.query("COMMIT");
+    return { success: true, id };
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {});
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 export async function savePrizes(prizes) {
   const campaign = process.env.CAMPAIGN_ID || "black-friday-2026";
   if (!Array.isArray(prizes) || prizes.length === 0 || prizes.length > 50) throw new Error("Invalid prize settings.");
