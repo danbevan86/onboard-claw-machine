@@ -1,7 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "0cbfa927546968e96e230dfbb1526a0a"
-application_url = "https://jon-never-gossip-casting.trycloudflare.com"
+application_url = "https://onboard-claw-admin.onrender.com"
 embedded = true
 name = "onboard-claw-machine"
 
@@ -72,15 +72,15 @@ api_version = "2026-10"
 
 [auth]
 redirect_urls = [
-  "https://jon-never-gossip-casting.trycloudflare.com/auth/callback",
-  "https://jon-never-gossip-casting.trycloudflare.com/auth/shopify/callback",
-  "https://jon-never-gossip-casting.trycloudflare.com/api/auth/callback"
+  "https://onboard-claw-admin.onrender.com/auth/callback",
+  "https://onboard-claw-admin.onrender.com/auth/shopify/callback",
+  "https://onboard-claw-admin.onrender.com/api/auth/callback"
 ]
 
 [build]
 automatically_update_urls_on_dev = false
 
 [app_proxy]
-url = "https://timer-implied-general-casting.trycloudflare.com/proxy"
+url = "https://onboard-claw-machine-1.onrender.com/proxy"
 prefix = "apps"
 subpath = "onboard-claw"
