@@ -84,3 +84,6 @@ automatically_update_urls_on_dev = false
 url = "https://onboard-claw-machine-1.onrender.com/proxy"
 prefix = "apps"
 subpath = "onboard-claw"
+
+[network_access]
+allowed_sources = []
